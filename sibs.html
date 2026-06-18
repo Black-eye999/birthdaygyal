@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to bottom,#87ceeb,#ffffff);
+}
+
+.container{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+h1{
+    font-size:4rem;
+    color:#d63384;
+    text-shadow:3px 3px 10px rgba(0,0,0,.2);
+    animation:bounce 2s infinite;
+}
+
+.cow{
+    font-size:140px;
+    position:relative;
+    animation:swing 1.5s infinite ease-in-out;
+}
+
+.pinata{
+    font-size:120px;
+    position:absolute;
+    right:18%;
+    top:20%;
+    animation:wiggle 1s infinite;
+}
+
+.confetti{
+    position:absolute;
+    width:12px;
+    height:12px;
+    animation:fall linear infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+@keyframes swing{
+    0%,100%{transform:rotate(-10deg);}
+    50%{transform:rotate(10deg);}
+}
+
+@keyframes wiggle{
+    0%,100%{transform:rotate(-5deg);}
+    50%{transform:rotate(5deg);}
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+.message{
+    font-size:1.8rem;
+    max-width:800px;
+    color:#444;
+    margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="pinata">🪅</div>
+
+<div class="container">
+    <div class="cow">🐄🏏</div>
+
+    <h1>
+        READY FOR YOUR<br>
+        BIRTHDAY<br>
+        SIBBY-SIBS?
+    </h1>
+
+    <div class="message">
+        Your birthday getaway adventure starts this weekend! 🎉
+    </div>
+</div>
+
+<script>
+
+for(let i=0;i<100;i++){
+    let c=document.createElement('div');
+    c.className='confetti';
+
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=
+        ['#ff0080','#00c6ff','#ffcc00','#00d084','#ff5e57']
+        [Math.floor(Math.random()*5)];
+
+    c.style.animationDuration=
+        (Math.random()*5+3)+'s';
+
+    c.style.animationDelay=
+        (Math.random()*3)+'s';
+
+    document.body.appendChild(c);
+}
+
+</script>
+
+</body>
+</html>
